@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./dist/vue.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      const { h, render, reactive, ref } = Vue
+    
+      // const component = {
+      //   data() {
+      //     return {
+      //       msg: 'hello component'
+      //     }
+      //   },
+      //   render() {
+      //     return h('div', this.msg)
+      //   },
+      //   // 组件实例处理完所有与状态相关的选项之后
+      //   created() {
+      //     console.log('created', this.msg);
+      //   },
+      //   // 组件被挂载之后
+      //   mounted() {
+      //     console.log('mounted', this.msg);
+      //     setTimeout(() => {
+      //       this.msg = 'hello component 2'
+      //     }, 2000)
+      //   },
+      // }
+
+      // const component = {
+      //   setup() {
+      //     // let obj = reactive({
+      //     //   name: '张三'
+      //     // })
+
+      //     // setTimeout(() => {
+      //     //   obj.name = '李四'
+      //     // }, 2000)
+      //     // return () => h('div', obj.name)
+
+      //     let name = ref('张三')
+
+      //     setTimeout(() => {
+      //       name.value = '李四'
+      //       console.log(name.value)
+      //     }, 2000)
+
+      //     return () => h('div', name.value)
+      //   }
+      // }
+    
+      // const vnode = h(component)
+      // // 挂载
+      // render(vnode, document.querySelector('#app'))
+
+      const vnode = h('ul', [
+    h('li', {
+      key: 1
+    }, 'a'),
+    h('li', {
+      key: 2
+    }, 'b'),
+    h('li', {
+      key: 3
+    }, 'c'),
+    h('li', {
+      key: 4
+    }, 'd'),
+    h('li', {
+      key: 5
+    }, 'e')
+  ])
+  // 挂载
+  render(vnode, document.querySelector('#app'))
+
+  // 延迟两秒，生成新的 vnode，进行更新操作
+  setTimeout(() => {
+    const vnode2 = h('ul', [
+      h('li', {
+        key: 1
+      }, 'new-a'),
+      h('li', {
+        key: 3
+      }, 'new-c'),
+      h('li', {
+        key: 2
+      }, 'new-b'),
+      h('li', {
+        key: 6
+      }, 'new-f'),
+      h('li', {
+        key: 5
+      }, 'new-e'),
+    ])
+    render(vnode2, document.querySelector('#app'))
+  }, 2000);
+    </script>
+  </body>
+</html>
